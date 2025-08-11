@@ -1,26 +1,20 @@
 // src/assets/images/icons/index.js
-// Icon imports and exports
+// Icon imports and exports for Hook
 
 // Service Icons
-import iconAftermovies from './Aftermovies.png';
-import iconAnimacion from './Animacioon.png';
-import iconBrandedContent from './Branded content.png';
-import iconContenidoRedes from './Contenido Redes Sociales.png';
-import iconFooh from './FOOH.png';
-import iconShootings from './Shootingsfotografico.png';
-import iconTestimoniales from './Testimoniales.png';
-import iconTvSeries from './Tv Series.png';
-import iconVideoclips from './Videoclips.png';
+import iconAmbientacion from './Ambientacion.png';
+import iconCatering from './Catering.png';
+import iconConcepto from './Concepto.png';
+import iconEstrategias from './Estrategias (1).png';
+import iconGiftings from './Giftings.png';
+import iconMobiliario from './Mobiliario.png';
 
 // Export all icons
 export {
-  iconAftermovies,
-  iconAnimacion,
-  iconBrandedContent,
-  iconContenidoRedes,
-  iconFooh,
-  iconShootings,
-  iconTestimoniales,
-  iconTvSeries,
-  iconVideoclips
+  iconAmbientacion,
+  iconCatering,
+  iconConcepto,
+  iconEstrategias,
+  iconGiftings,
+  iconMobiliario
 };

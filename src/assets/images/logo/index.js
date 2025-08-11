@@ -1,53 +1,59 @@
 // src/assets/images/logo/index.js
-// Simple individual imports and exports
+// Logo imports and exports for Hook
 
-// Import all logos
-import astonMartinLogoBlanco from './Aston Martin_Logo_Blanco.png';
-import astonMartinLogoNegro from './Aston martin_logo_negro.png';
-import commandoLogo from './Commando_Logo.png';
-import cybexLogo from './Cybex_Logo.png';
-import dodgeLogo from './Dodge_Logo.png';
-import donJulioLogo from './Don Julio_Logo.png';
-import fordLogo from './Ford.png';
-import haloLogoBlanco from './HALO_logo blanco.png';
-import haloLogoNegro from './HALOlogo_negro (1).png';
-import hgroupNegro from './Hgroup_negro.png';
-import highLifeLogo from './HighLife_ logo.png';
-import honorLogoNegro from './Honor_Logo_Negro.png';
-import kavakLogo from './Kavak logo.png';
-import lamborghiniLogoBlanco from './Lamborghini Logo_Blanco.png';
-import lamborghiniLogoNegro from './Lamborghini_logo negro.png';
-import mgLogo from './MG_Logo.png';
-import omodaLogo from './Omoda logo.png';
-import steveMaddenLogoNegro from './SteveMadden_Logo_negro.png';
-import yvesRocherBlanco from './Yves Rocher_Logo_Blanco.png';
-import yvesRocherNegro from './Yves Rocher-Logo_Negro.png';
-import zeekrBlanco from './Zeekr_Logo_Blanco.png';
-import zeekrNegro from './Zeekr_Logo_Negro.png';
+// Brand Logos
+import logoAerieNegro from './AerieLogoNegro.png';
+import logoAstonMartin from './Aston Martin_logo_negro (1).png';
+import logoBiancoCastello from './BlancoCastelarlogoHOOK.png';
+import logoBoggiMilano from './BoggiMilanoLogoNego.png';
+import logoCentralGrandajo from './CentralGranadalogoHOOK.png';
+import logoCopiaHGroup from './clubindustriales.png';
+import logoHighLife from './High Life_ logo (1).png';
+import logoHonorNegro from './HonorlogoNegro.png';
+import logoHonorsBlanco from './HonoslogoBlanco.png';
 
 
-// Export all logos individually
+import logoLamborghiniBlanco from './Lamborghinilogoblanco.png';
+import logoLamborghiniNegro from './LamborghinilogoNEGRO.png';
+
+import logoMalayerbaBlanco from './MalayerbalogoBlanco.png';
+import logoMalayerbaNegro from './MalayerbalogoNEGRO.png';
+import logoNEspresso from './NEspressologoBlanco.png';
+import logoNespressoNegro from './NespressologoNegro.png';
+import logoOmoda from './Omoda logo (1).png';
+import logoOppoNegro from './OppologoNegro (1).png';
+import logoPorchelegoNegro from './Porschelogo_negro (1).png';
+import logoPorchelegoHOOK from './PorschelogoHOOK.png';
+import logoSheinNegro from './SheinlogoNegro.png';
+import logoVolgaHOOK from './VolgalogoHOOK.png';
+import logoYvesRocher from './Yves Rocher-Logo_Negro (1).png';
+import logoHookBlanco from './HookLogoBlanco.png';
+import logoHgroupNegro from './Hgroup_negro.png';
+
+// Export all logos
 export {
-  astonMartinLogoBlanco,
-  astonMartinLogoNegro,
-  commandoLogo,
-  cybexLogo,
-  dodgeLogo,
-  donJulioLogo,
-  fordLogo,
-  haloLogoBlanco,
-  haloLogoNegro,
-  hgroupNegro,
-  highLifeLogo,
-  honorLogoNegro,
-  kavakLogo,
-  lamborghiniLogoBlanco,
-  lamborghiniLogoNegro,
-  mgLogo,
-  omodaLogo,
-  steveMaddenLogoNegro,
-  yvesRocherBlanco,
-  yvesRocherNegro,
-  zeekrBlanco,
-  zeekrNegro
+  logoAerieNegro,
+  logoAstonMartin,
+  logoBiancoCastello,
+  logoBoggiMilano,
+  logoCentralGrandajo,
+  logoCopiaHGroup,
+  logoHighLife,
+  logoHonorNegro,
+  logoHonorsBlanco,
+  logoNespressoNegro,
+  logoLamborghiniBlanco,
+  logoLamborghiniNegro,
+  logoHookBlanco,
+  logoMalayerbaBlanco,
+  logoMalayerbaNegro,
+  logoNEspresso,
+  logoOmoda,
+  logoOppoNegro,
+  logoPorchelegoNegro,
+  logoPorchelegoHOOK,
+  logoSheinNegro,
+  logoVolgaHOOK,
+  logoYvesRocher,
+  logoHgroupNegro
 };

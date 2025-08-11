@@ -1,71 +1,68 @@
 // src/assets/images/projects/index.js
-// HALO Project Images
+// Project imports and exports for Hook
 
-// Aston Martin HALO
-import astonMartinHALO1 from './AstonMartinHALO1.jpg';
-import astonMartinHALO2 from './AstonMartinHALO2.jpg';
-import astonMartinHALO3 from './AstonMartinHALO3.jpg';
-import astonMartinHALO4 from './AstonMartinHALO4.jpg';
-import astonMartinHALO5 from './AstonMartinHALO5.jpg';
-import astonMartinHALO6 from './AstonMartinHALO6.jpg';
-import astonMartinPortadaHALO from './AstonMartinPortadaHALO.png';
+// Project Images
+import projectAstonMartinHalo5 from './AstonMartinHALO6.jpg';
+import projectAstonMartinPortada from './AstonMartinPortadaHALO.png';
+import projectSheinHero from './Copia de SHEINHERO.png';
+import projectSheinHero1 from './Copia de SHEINHERO1.png';
+import projectSheinHero2 from './Copia de SHEINHERO2.png';
+import projectSheinHero3 from './Copia de SHEINHERO3.png';
+import projectSheinHero4 from './Copia de SHEINHERO4.png';
+import projectSheinPortadaHero from './Copia de SHEINPortadaHERO.png';
+import projectHonorHalo1 from './HonorHALO1.png';
+import projectHonorHook1 from './HonorHOOK1.png';
+import projectHonorHook2 from './HonorHOOK2 (1).png';
+import projectHonorHook2Alt from './HonorHOOK2.png';
+import projectHonorHook3 from './HonorHOOK3.png';
+import projectHonorHook4 from './HonorHOOK4.png';
+import projectHonorHook5 from './HonorHOOK5.png';
+import projectHonorPortada from './HonorPortadaHOOK.png';
+import projectLamborghiniHook1 from './LamborghiniHOOK1.png';
+import projectLamborghiniHook2 from './LamborghiniHOOK2.png';
+import projectLamborghiniHook3 from './LamborghiniHOOK3.png';
+import projectLamborghiniHook4 from './LamborghiniHOOK4.jpg';
+import projectLamborghiniHook5 from './LamborghiniHOOK5.jpg';
+import projectLamborghiniHook6 from './LamborghiniHOOK6.png';
+import projectLamborghiniPortada from './LamborghiniPortadaHOOK.png';
+import projectNespressoHook1 from './NespressoHOOK1.png';
+import projectNespressoHook2 from './NespressoHOOK2.jpg';
+import projectNespressoHook3 from './NespressoHOOK3.jpg';
+import projectNespressoHook4 from './NespressoHOOK4.jpg';
+import projectNespressoHook5 from './NespressoHOOK5.jpg';
+import projectNespressoHook6 from './NespressoHOOK6.jpg';
+import projectNespressoPortada from './NespressoPortadaHook.png';
 
-// Honor HALO
-import honorHALO1 from './HonorHALO1.png';
-import honorHALO2 from './HonorHALO2.png';
-import honorHALO3 from './HonorHALO3.png';
-import honorHALO4 from './HonorHALO4.png';
-import honorHALO5 from './HonorHALO5.png';
-
-// Lamborghini HALO
-import lamborghiniHALO1 from './LamborghiniHALO1.png';
-import lamborghiniHALO2 from './LamborghiniHALO2.png';
-import lamborghiniHALO3 from './LamborghiniHALO3.png';
-import lamborghiniHALO4 from './LamborghiniHALO4.jpg';
-import lamborghiniHALO5 from './LamborghiniHALO5.jpg';
-import lamborghiniHALO6 from './LamborghiniHALO6.png';
-import lamborghiniPortadaHALO from './LamborghiniPortadaHALO.png';
-
-// Steve Madden HALO  
-import steveMaddenHALO1 from './Steve MaddenHALO1.png';
-import steveMaddenPortadaHALO from './Steve MaddenPortadaHALO.png';
-
-// Yves Rocher HALO
-import yvesRocherHALO1 from './Yves RocherHALO1.png';
-import yvesRocherHALO2 from './Yves RocherHALO2.png';
-import yvesRocherHALO3 from './Yves RocherHALO3.png';
-import yvesRocherHALO4 from './Yves RocherHALO4.png';
-
-// Export all images
+// Export all projects
 export {
-  // Aston Martin
-  astonMartinHALO1,
-  astonMartinHALO2,
-  astonMartinHALO3,
-  astonMartinHALO4,
-  astonMartinHALO5,
-  astonMartinHALO6,
-  astonMartinPortadaHALO,
-  // Honor
-  honorHALO1,
-  honorHALO2,
-  honorHALO3,
-  honorHALO4,
-  honorHALO5,
-  // Lamborghini
-  lamborghiniHALO1,
-  lamborghiniHALO2,
-  lamborghiniHALO3,
-  lamborghiniHALO4,
-  lamborghiniHALO5,
-  lamborghiniHALO6,
-  lamborghiniPortadaHALO,
-  // Steve Madden
-  steveMaddenHALO1,
-  steveMaddenPortadaHALO,
-  // Yves Rocher
-  yvesRocherHALO1,
-  yvesRocherHALO2,
-  yvesRocherHALO3,
-  yvesRocherHALO4,
+  projectAstonMartinHalo5,
+  projectAstonMartinPortada,
+  projectSheinHero,
+  projectSheinHero1,
+  projectSheinHero2,
+  projectSheinHero3,
+  projectSheinHero4,
+  projectSheinPortadaHero,
+  projectHonorHalo1,
+  projectHonorHook1,
+  projectHonorHook2,
+  projectHonorHook2Alt,
+  projectHonorHook3,
+  projectHonorHook4,
+  projectHonorHook5,
+  projectHonorPortada,
+  projectLamborghiniHook1,
+  projectLamborghiniHook2,
+  projectLamborghiniHook3,
+  projectLamborghiniHook4,
+  projectLamborghiniHook5,
+  projectLamborghiniHook6,
+  projectLamborghiniPortada,
+  projectNespressoHook1,
+  projectNespressoHook2,
+  projectNespressoHook3,
+  projectNespressoHook4,
+  projectNespressoHook5,
+  projectNespressoHook6,
+  projectNespressoPortada
 };

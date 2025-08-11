@@ -2,7 +2,7 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import { hgroupNegro } from '../../assets/images/logo';
+import { logoHgroupNegro } from '../../assets/images/logo';
 import './Footer.scss';
 
 gsap.registerPlugin(ScrollTrigger);
@@ -272,7 +272,7 @@ _Enviado desde el formulario de contacto de HALO`;
 
             <div className="footer__info">
               <div className="footer__logo">
-                <img src={hgroupNegro} alt="H Group" />
+                <img src={logoHgroupNegro} alt="H Group" />
               </div>
               <button 
                 className="footer__address"

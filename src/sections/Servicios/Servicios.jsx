@@ -2,131 +2,106 @@
 import React, { useEffect, useRef } from 'react';
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import { useLanguage } from '../../contexts/LanguageContext';
 import {
-  iconAftermovies,
-  iconAnimacion,
-  iconBrandedContent,
-  iconContenidoRedes,
-  iconFooh,
-  iconShootings,
-  iconTestimoniales,
-  iconTvSeries,
-  iconVideoclips
+  iconConcepto,
+  iconMobiliario,
+  iconAmbientacion,
+  iconCatering,
+  iconGiftings
 } from '../../assets/images/icons';
 import './Servicios.scss';
 
 gsap.registerPlugin(ScrollTrigger);
 
 const Servicios = () => {
-  const { t } = useLanguage();
   const sectionRef = useRef(null);
   const titleRef = useRef(null);
+  const descriptionRef = useRef(null);
   const servicesRef = useRef([]);
 
-  const services = [
+  const servicios = [
     {
-      id: 'branded-content',
-      icon: iconBrandedContent,
-      title: 'BRANDED CONTENT'
+      id: 'concepto',
+      name: 'Concepto',
+      icon: iconConcepto
     },
     {
-      id: 'shootings',
-      icon: iconShootings,
-      title: 'SHOOTINGS FOTOGRÁFICO'
+      id: 'mobiliario',
+      name: 'Mobiliario',
+      icon: iconMobiliario
     },
     {
-      id: 'contenido-redes',
-      icon: iconContenidoRedes,
-      title: 'CONTENIDO REDES SOCIALES'
+      id: 'ambientacion',
+      name: 'Ambientación',
+      icon: iconAmbientacion
     },
     {
-      id: 'aftermovies',
-      icon: iconAftermovies,
-      title: 'AFTERMOVIES'
+      id: 'catering',
+      name: 'Catering',
+      icon: iconCatering
     },
     {
-      id: 'videoclips',
-      icon: iconVideoclips,
-      title: 'VIDEOCLIPS'
-    },
-    {
-      id: 'tv-series',
-      icon: iconTvSeries,
-      title: 'MOVIES/TV SERIES'
-    },
-    {
-      id: 'testimoniales',
-      icon: iconTestimoniales,
-      title: 'TESTIMONIALES'
-    },
-    {
-      id: 'animacion',
-      icon: iconAnimacion,
-      title: 'ANIMACIÓN'
-    },
-    {
-      id: 'fooh',
-      icon: iconFooh,
-      title: 'CGI/FOOH'
+      id: 'giftings',
+      name: 'Giftings',
+      icon: iconGiftings
     }
   ];
 
   useEffect(() => {
     const ctx = gsap.context(() => {
-      // Header animations
-      gsap.fromTo('.servicios__subtitle',
-        { opacity: 0, y: 30 },
-        {
-          opacity: 1,
-          y: 0,
-          duration: 0.8,
-          scrollTrigger: {
-            trigger: '.servicios__subtitle',
-            start: 'top 80%',
-          }
-        }
-      );
-
-      gsap.fromTo(titleRef.current,
-        { opacity: 0, y: 50 },
+      // Animate description
+      gsap.fromTo(descriptionRef.current,
+        { 
+          opacity: 0,
+          y: 30
+        },
         {
           opacity: 1,
           y: 0,
           duration: 1,
-          delay: 0.2,
+          ease: 'power3.out',
           scrollTrigger: {
-            trigger: titleRef.current,
+            trigger: descriptionRef.current,
             start: 'top 80%',
           }
         }
       );
 
-      gsap.fromTo('.servicios__line',
-        { scaleX: 0 },
+      // Animate title
+      gsap.fromTo(titleRef.current,
+        { 
+          scaleX: 0,
+          opacity: 0
+        },
         {
           scaleX: 1,
-          duration: 1.5,
-          ease: 'power2.inOut',
+          opacity: 1,
+          duration: 1,
+          ease: 'power3.out',
           scrollTrigger: {
-            trigger: '.servicios__line',
-            start: 'top 80%'
+            trigger: titleRef.current,
+            start: 'top 75%',
           }
         }
       );
 
-      // Services animation
+      // Animate services with stagger
       gsap.fromTo(servicesRef.current,
-        { opacity: 0, y: 50 },
+        {
+          opacity: 0,
+          y: 50,
+          scale: 0.9
+        },
         {
           opacity: 1,
           y: 0,
-          duration: 0.6,
-          stagger: 0.1,
+          scale: 1,
+          duration: 0.8,
+          stagger: 0.15,
           ease: 'power3.out',
           scrollTrigger: {
             trigger: sectionRef.current,
-            start: 'top 70%',
+            start: 'top 60%',
           }
         }
       );
@@ -135,61 +110,41 @@ const Servicios = () => {
     return () => ctx.revert();
   }, []);
 
-return (
-  <section className="servicios" id="servicios" ref={sectionRef}>
-    <div className="container">
-      <div className="servicios__header">
-        <p className="servicios__subtitle">
-          NOS DEDICAMOS A CONTAR HISTORIAS A TRAVÉS DE LA PRODUCCIÓN Y EDICIÓN AUDIOVISUAL
-        </p>
-        <h2 className="servicios__title" ref={titleRef}>SERVICIOS</h2>
-        <div className="servicios__line"></div>
-      </div>
+  return (
+    <section className="servicios" id="servicios" ref={sectionRef}>
+      <div className="container">
+        <div className="servicios__header">
+          <p className="servicios__description" ref={descriptionRef}>
+            Nos dedicamos a la conceptualización, producción,<br />
+            ejecución de eventos y experiencias.
+          </p>
+          
+          <h2 className="servicios__title" ref={titleRef}>
+            SERVICIOS
+          </h2>
+        </div>
 
-      <div className="servicios__grid">
-        {/* First row - 5 items */}
-        <div className="servicios__row servicios__row--first">
-          {services.slice(0, 5).map((service, index) => (
-            <div
-              key={service.id}
+        <div className="servicios__grid">
+          {servicios.map((servicio, index) => (
+            <div 
+              key={servicio.id} 
+              className="servicios__item"
               ref={el => servicesRef.current[index] = el}
-              className="servicios__service"
             >
               <div className="servicios__icon-wrapper">
                 <img 
-                  src={service.icon} 
-                  alt={service.title} 
+                  src={servicio.icon} 
+                  alt={servicio.name}
                   className="servicios__icon"
                 />
               </div>
-              <h3 className="servicios__service-title">{service.title}</h3>
-            </div>
-          ))}
-        </div>
-
-        {/* Second row - 4 items */}
-        <div className="servicios__row servicios__row--second">
-          {services.slice(5, 9).map((service, index) => (
-            <div
-              key={service.id}
-              ref={el => servicesRef.current[index + 5] = el}
-              className="servicios__service"
-            >
-              <div className="servicios__icon-wrapper">
-                <img 
-                  src={service.icon} 
-                  alt={service.title} 
-                  className="servicios__icon"
-                />
-              </div>
-              <h3 className="servicios__service-title">{service.title}</h3>
+              <h3 className="servicios__name">{servicio.name}</h3>
             </div>
           ))}
         </div>
       </div>
-    </div>
-  </section>
-);
+    </section>
+  );
 };
 
 export default Servicios;

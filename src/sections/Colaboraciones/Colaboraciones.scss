@@ -4,7 +4,7 @@
 
 .colaboraciones {
   padding: 10rem 0;
-  background-color: $white;
+  background-color: #ffffff;
   position: relative;
 
   &__header {
@@ -14,169 +14,138 @@
 
   &__title {
     font-family: $font-primary;
-    font-size: clamp(3rem, 5vw, 4.5rem);
+    font-size: clamp(1.6rem, 2vw, 2rem);
     font-weight: map-get($visby-weights, 'regular');
     letter-spacing: 0.15em;
-    margin-bottom: 4rem;
     color: $black;
-    padding: 1.5rem 4rem;
+    padding: 1.2rem 3.5rem;
     border: 2px solid $black;
     border-radius: 50px;
     display: inline-block;
     text-transform: uppercase;
   }
 
-  &__line {
-    width: 100%;
-    max-width: 1400px;
-    height: 3px;
-    background-color: map-get($colors, 'halo');
-    margin: 0 auto;
-    transform-origin: center;
-  }
-
   &__content {
     max-width: 1400px;
     margin: 0 auto;
-    padding: 0 4rem;
-
-    @include responsive(tablet) {
-      padding: 0 2rem;
-    }
+    padding: 0 2rem;
   }
 
   &__row {
     display: flex;
-    justify-content: center;
     align-items: center;
-    margin-bottom: 3rem;
+    margin-bottom: 4rem;
 
     &:last-child {
       margin-bottom: 0;
     }
 
-    // Primera fila - 8 logos distribuidos uniformemente
-    &--1 {
-      gap: 5rem;
-      width: 100%;
+    // Primera fila - 6 logos distribuidos
+    &--full {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 3rem;
 
-      @include responsive(desktop) {
-        gap: 4rem;
+      @media (max-width: 1200px) {
+        grid-template-columns: repeat(3, 1fr);
+        gap: 2.5rem;
       }
 
-      @include responsive(tablet) {
-        gap: 3rem;
-        flex-wrap: wrap;
-      }
-
-      @include responsive(mobile) {
+      @media (max-width: 768px) {
+        grid-template-columns: repeat(2, 1fr);
         gap: 2rem;
       }
     }
 
-    // Segunda fila - 7 logos (6 visibles + espacio para PURO)
-    &--2 {
-      gap: 5rem;
-      width: 100%;
+    // Segunda fila - 4 logos centrados
+    &--centered {
+      display: flex;
+      justify-content: center;
+      gap: 4rem;
 
-      @include responsive(desktop) {
-        gap: 4rem;
-      }
-
-      @include responsive(tablet) {
+      @media (max-width: 1200px) {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        max-width: 600px;
+        margin: 0 auto;
         gap: 3rem;
-        flex-wrap: wrap;
       }
 
-      @include responsive(mobile) {
+      @media (max-width: 768px) {
+        grid-template-columns: repeat(2, 1fr);
         gap: 2rem;
+      }
+
+      @media (max-width: 480px) {
+        grid-template-columns: 1fr;
+        gap: 2rem;
+      }
+    }
+  }
+
+  &__logo-wrapper {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 80px;
+    padding: 1rem;
+    transition: all $transition-base;
+    cursor: pointer;
+    opacity: 0; // For GSAP animation
+    position: relative;
+
+    &:hover {
+      transform: scale(1.1);
+
+      .colaboraciones__logo {
+        filter: brightness(0) opacity(1);
+      }
+
+      &::after {
+        content: '';
+        position: absolute;
+        width: 100px;
+        height: 100px;
+        background: radial-gradient(
+          circle,
+          rgba(map-get($colors, 'hook'), 0.1) 0%,
+          transparent 70%
+        );
+        pointer-events: none;
+        z-index: -1;
       }
     }
   }
 
   &__logo {
-    width: 140px;
-    height: 80px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    cursor: pointer;
+    max-width: 100%;
+    max-height: 60px;
+    width: auto;
+    height: auto;
+    object-fit: contain;
+    filter: brightness(0) opacity(0.7);
     transition: all $transition-base;
-    opacity: 0; // Para la animación
-    flex-shrink: 0;
-    
-    img {
-      max-width: 100%;
-      max-height: 100%;
-      width: auto;
-      height: auto;
-      object-fit: contain;
-      filter: grayscale(100%);
-      opacity: 0.7;
-      transition: all $transition-base;
+
+    @media (max-width: 768px) {
+      max-height: 45px;
     }
 
-    &:hover {
-      transform: translateY(-5px);
-      
-      img {
-        filter: grayscale(0%);
-        opacity: 1;
-      }
-    }
-
-    @include responsive(desktop) {
-      width: 120px;
-      height: 70px;
-    }
-
-    @include responsive(tablet) {
-      width: 100px;
-      height: 60px;
-    }
-
-    @include responsive(mobile) {
-      width: calc(50% - 1rem);
-      height: 60px;
-      margin-bottom: 1rem;
+    @media (max-width: 480px) {
+      max-height: 35px;
     }
   }
+}
 
-  @include responsive(tablet) {
-    &__content {
-      padding: 0 2rem;
-    }
-
-    &__row {
-      justify-content: center;
-      
-      &--1, &--2 {
-        gap: 2rem;
-      }
-    }
+// Animación sutil al hover
+@keyframes float-subtle {
+  0%, 100% {
+    transform: translateY(0);
   }
-
-  @include responsive(mobile) {
-    padding: 8rem 0;
-
-    &__header {
-      margin-bottom: 4rem;
-    }
-
-    &__title {
-      font-size: clamp(2.5rem, 4vw, 3.5rem);
-      padding: 1.2rem 3rem;
-    }
-
-    &__content {
-      padding: 0 1rem;
-    }
-
-    &__row {
-      &--1, &--2 {
-        gap: 1rem;
-        justify-content: space-evenly;
-      }
-    }
+  50% {
+    transform: translateY(-5px);
   }
+}
+
+.colaboraciones__logo-wrapper:hover {
+  animation: float-subtle 2s ease-in-out infinite;
 }

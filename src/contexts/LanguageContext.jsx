@@ -6,7 +6,8 @@ const LanguageContext = createContext();
 export const translations = {
   es: {
     nav: {
-      servicios: 'SERVICIOS',
+servicios: 'SERVICIOS',
+      plataformas: 'PLATAFORMAS',
       proyectos: 'PROYECTOS',
       colaboraciones: 'COLABORACIONES',
       contacto: 'CONTACTO'
@@ -18,6 +19,7 @@ export const translations = {
   en: {
     nav: {
       servicios: 'SERVICES',
+      plataformas: 'PLATFORMS',
       proyectos: 'PROJECTS',
       colaboraciones: 'COLLABORATIONS',
       contacto: 'CONTACT'
