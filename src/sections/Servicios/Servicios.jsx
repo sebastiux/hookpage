@@ -122,6 +122,7 @@ const Servicios = () => {
           <h2 className="servicios__title" ref={titleRef}>
             SERVICIOS
           </h2>
+          <div className="proyectos__line"></div>
         </div>
 
         <div className="servicios__grid">

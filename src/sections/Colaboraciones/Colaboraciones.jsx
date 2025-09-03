@@ -110,6 +110,7 @@ const Colaboraciones = () => {
           <h2 className="colaboraciones__title" ref={titleRef}>
             COLABORACIONES
           </h2>
+          <div className="proyectos__line"></div>
         </div>
 
         <div className="colaboraciones__content">
