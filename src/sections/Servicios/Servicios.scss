@@ -7,143 +7,459 @@
   background-color: $white;
   position: relative;
 
+  @media (max-width: 768px) {
+    padding: 6rem 0;
+  }
+
+  // Header
   &__header {
     text-align: center;
     margin-bottom: 8rem;
+
+    @media (max-width: 768px) {
+      margin-bottom: 5rem;
+    }
   }
 
   &__description {
     font-family: $font-primary;
-    font-size: clamp(1.8rem, 2.5vw, 2.4rem);
+    font-size: clamp(1.6rem, 2.5vw, 2.4rem);
     font-weight: 300;
-    line-height: 1.5;
+    line-height: 1.6;
     color: $black;
-    margin-bottom: 5rem;
+    margin-bottom: 4rem;
     letter-spacing: 0.02em;
+
+    @media (max-width: 768px) {
+      br {
+        display: none;
+      }
+    }
   }
 
   &__title {
     font-family: $font-primary;
-    font-size: clamp(1.6rem, 2vw, 4rem);
+    font-size: clamp(2.8rem, 4vw, 4rem);
     font-weight: 350;
     letter-spacing: 0.15em;
     color: $black;
-    padding: 1.2rem 3.5rem;
-    /*
-    border: 2px solid $black;
-    border-radius: 50px;
-    */
     display: inline-block;
     text-transform: uppercase;
-    transform-origin: center;
+    margin-bottom: 3rem;
   }
 
-  &__grid {
-    display: grid;
-    grid-template-columns: repeat(5, 1fr);
-    gap: 4rem;
-    max-width: 1200px;
+  &__line {
+    width: 100%;
+    max-width: 1400px;
+    height: 3px;
+    background-color: map-get($colors, 'hook');
     margin: 0 auto;
-    padding: 0 2rem;
-
-    @media (max-width: 1024px) {
-      grid-template-columns: repeat(3, 1fr);
-      gap: 3rem;
-    }
 
     @media (max-width: 768px) {
-      grid-template-columns: repeat(2, 1fr);
-      gap: 3rem;
-    }
-
-    @media (max-width: 480px) {
-      grid-template-columns: 1fr;
-      gap: 3rem;
-      max-width: 300px;
+      width: 80%;
+      height: 2px;
     }
   }
 
-  &__item {
+  // Desktop Timeline
+  &__timeline {
+    display: flex;
+    gap: 6rem;
+    max-width: 1200px;
+    margin: 0 auto 6rem;
+    padding: 0 2rem;
+    position: relative;
+  }
+
+  &__timeline-track {
+    position: relative;
+    width: 200px;
+    flex-shrink: 0;
+
+    &::before {
+      content: '';
+      position: absolute;
+      left: 30px;
+      top: 0;
+      bottom: 0;
+      width: 2px;
+      background-color: #f0f0f0;
+    }
+  }
+
+  &__timeline-progress {
+    position: absolute;
+    left: 30px;
+    top: 0;
+    width: 2px;
+    background-color: $black;
+    transition: height 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  &__phases {
     display: flex;
     flex-direction: column;
+    justify-content: space-between;
+    height: 400px;
+  }
+
+  &__phase-nav {
+    display: flex;
     align-items: center;
-    text-align: center;
+    gap: 2rem;
     cursor: pointer;
-    transition: all $transition-base;
+    transition: all 0.3s ease;
 
     &:hover {
-      transform: translateY(-10px);
+      transform: translateX(5px);
 
-      .servicios__icon-wrapper {
-        transform: scale(1.1);
+      .servicios__phase-dot {
+        transform: scale(1.2);
+        border-color: $black;
+      }
+    }
+
+    &.active {
+      .servicios__phase-dot {
+        background-color: $black;
+        border-color: $black;
+
+        span {
+          color: $white;
+        }
       }
 
-      .servicios__name {
-        color: map-get($colors, 'hook');
+      .servicios__phase-label {
+        color: $black;
+        font-weight: map-get($visby-weights, 'demi-bold');
       }
     }
   }
 
-  &__icon-wrapper {
+  &__phase-dot {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    border: 2px solid #e0e0e0;
+    background-color: $white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.3s ease;
+
+    span {
+      font-family: $font-primary;
+      font-size: 1.2rem;
+      font-weight: 400;
+      color: $black;
+    }
+  }
+
+  &__phase-label {
+    font-family: $font-primary;
+    font-size: 1.4rem;
+    font-weight: 300;
+    letter-spacing: 0.1em;
+    color: #666;
+    transition: all 0.3s ease;
+  }
+
+  // Content Area
+  &__content {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 0 2rem;
+  }
+
+  &__phase-content {
+    background-color: $white;
+    position: relative;
+  }
+
+  // Mobile Navigation
+  &__mobile-nav {
+    display: flex;
+    justify-content: center;
+    gap: 1rem;
+    margin-bottom: 3rem;
+  }
+
+  &__mobile-dot {
+    @include button-reset;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background-color: #e0e0e0;
+    transition: all 0.3s ease;
+
+    &.active {
+      width: 30px;
+      background-color: $black;
+      border-radius: 4px;
+    }
+  }
+
+  // Phase Header
+  &__phase-header {
+    display: flex;
+    align-items: center;
+    gap: 3rem;
+    margin-bottom: 3rem;
+
+    @media (max-width: 768px) {
+      gap: 2rem;
+      margin-bottom: 2rem;
+    }
+  }
+
+  &__icon-box {
     width: 100px;
     height: 100px;
     display: flex;
     align-items: center;
     justify-content: center;
-    margin-bottom: 1.5rem;
-    transition: transform $transition-base;
-    position: relative;
+    /*
+    border: 2px solid $black;
+    border-radius: 20px;
+    */
+    background-color: $white;
 
-    &::before {
-      content: '';
-      position: absolute;
-      top: 50%;
-      left: 50%;
-      transform: translate(-50%, -50%);
-      width: 120px;
-      height: 120px;
-      background: radial-gradient(
-        circle,
-        rgba(map-get($colors, 'hook'), 0.05) 0%,
-        transparent 70%
-      );
-      opacity: 0;
-      transition: opacity $transition-base;
+    @media (max-width: 768px) {
+      width: 80px;
+      height: 80px;
+      border-radius: 16px;
     }
 
-    .servicios__item:hover &::before {
-      opacity: 1;
+    img {
+      width: 60%;
+      height: 60%;
+      object-fit: contain;
+      filter: brightness(0);
     }
   }
 
-  &__icon {
-    width: 60px;
-    height: 60px;
-    object-fit: contain;
-    filter: brightness(0); // Hace los íconos negros
-    transition: all $transition-base;
-  }
-
-  &__name {
+  &__phase-number-large {
     font-family: $font-primary;
-    font-size: 1.6rem;
+    font-size: clamp(4rem, 8vw, 6rem);
+    font-weight: map-get($visby-weights, 'bold');
+    color: $black;
+    line-height: 1;
+    opacity: 0.1;
+  }
+
+  // Phase Info
+  &__phase-info {
+    margin-bottom: 4rem;
+
+    @media (max-width: 768px) {
+      margin-bottom: 3rem;
+    }
+  }
+
+  &__phase-title {
+    font-family: $font-primary;
+    font-size: clamp(2.5rem, 4vw, 3.5rem);
     font-weight: 350;
     color: $black;
     letter-spacing: 0.05em;
-    transition: color $transition-base;
+    margin-bottom: 1rem;
+  }
+
+  &__phase-tagline {
+    font-family: $font-primary;
+    font-size: 1.8rem;
+    font-weight: 300;
+    font-style: italic;
+    color: map-get($colors, 'hook');
+    margin-bottom: 1.5rem;
+
+    @media (max-width: 768px) {
+      font-size: 1.6rem;
+    }
+  }
+
+  &__phase-description {
+    font-family: $font-primary;
+    font-size: 1.6rem;
+    font-weight: 300;
+    line-height: 1.6;
+    color: #333;
+
+    @media (max-width: 768px) {
+      font-size: 1.5rem;
+    }
+  }
+
+  // Services Grid
+  &__services-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2rem;
+    margin-bottom: 4rem;
+
+    @media (max-width: 768px) {
+      grid-template-columns: 1fr;
+      gap: 1.5rem;
+      margin-bottom: 3rem;
+    }
+  }
+
+  &__service {
+    display: flex;
+    align-items: flex-start;
+    gap: 1rem;
+    padding: 1.5rem;
+    background-color: $white;
+    border: 1px solid #f0f0f0;
+    border-radius: 10px;
+    transition: all 0.3s ease;
+
+    @media (max-width: 768px) {
+      padding: 1.2rem;
+    }
+
+    &:hover {
+      border-color: $black;
+      transform: translateX(5px);
+    }
+  }
+
+  &__service-bullet {
+    color: map-get($colors, 'hook');
+    font-weight: 300;
+    flex-shrink: 0;
+  }
+
+  &__service-text {
+    font-family: $font-primary;
+    font-size: 1.5rem;
+    font-weight: 300;
+    color: $black;
+    line-height: 1.5;
+
+    @media (max-width: 768px) {
+      font-size: 1.4rem;
+    }
+  }
+
+  // Navigation Arrows
+  &__arrows {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 3rem;
+    margin-top: 4rem;
+
+    @media (max-width: 768px) {
+      margin-top: 3rem;
+    }
+  }
+
+  &__arrow {
+    @include button-reset;
+    width: 50px;
+    height: 50px;
+    border: 2px solid $black;
+    border-radius: 50%;
+    font-size: 1.8rem;
+    color: $black;
+    background-color: $white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.3s ease;
+
+    @media (max-width: 768px) {
+      width: 45px;
+      height: 45px;
+    }
+
+    &:hover:not(:disabled) {
+      background-color: $black;
+      color: $white;
+      transform: scale(1.1);
+    }
+
+    &:disabled {
+      opacity: 0.3;
+      cursor: not-allowed;
+      border-color: #e0e0e0;
+      color: #e0e0e0;
+    }
+  }
+
+  &__counter {
+    font-family: $font-primary;
+    font-size: 1.4rem;
+    font-weight: 300;
+    color: #666;
+  }
+
+  // Swipe Hint
+  &__swipe-hint {
+    text-align: center;
+    font-family: $font-primary;
+    font-size: 1.2rem;
+    font-weight: 300;
+    color: #999;
+    margin-top: 2rem;
+    animation: pulse 2s infinite;
+  }
+
+  // CTA
+  &__cta {
+    text-align: center;
+    margin-top: 8rem;
+    padding-top: 6rem;
+    border-top: 1px solid #f0f0f0;
+
+    @media (max-width: 768px) {
+      margin-top: 6rem;
+      padding-top: 4rem;
+    }
+
+    p {
+      font-family: $font-primary;
+      font-size: clamp(2rem, 3vw, 2.8rem);
+      font-weight: 300;
+      font-style: italic;
+      color: #333;
+      margin-bottom: 3rem;
+    }
+
+    button {
+      @include button-reset;
+      padding: 1.8rem 5rem;
+      border: 2px solid $black;
+      border-radius: 50px;
+      font-family: $font-primary;
+      font-size: 1.6rem;
+      font-weight: 350;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: $black;
+      background-color: $white;
+      transition: all 0.3s ease;
+
+      @media (max-width: 768px) {
+        padding: 1.5rem 4rem;
+        font-size: 1.4rem;
+      }
+
+      &:hover {
+        background-color: $black;
+        color: $white;
+        transform: translateY(-3px);
+      }
+    }
   }
 }
 
-// Animación para los íconos
-@keyframes float {
+@keyframes pulse {
   0%, 100% {
-    transform: translateY(0);
+    opacity: 0.6;
   }
   50% {
-    transform: translateY(-5px);
+    opacity: 1;
   }
-}
-
-.servicios__item:hover .servicios__icon {
-  animation: float 2s ease-in-out infinite;
 }

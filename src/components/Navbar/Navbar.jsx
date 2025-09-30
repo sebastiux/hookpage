@@ -24,7 +24,8 @@ const Navbar = () => {
   };
 
   const handleLogoClick = () => {
-    window.scrollTo({ top: 0, behavior: 'smooth' });
+    //window.scrollTo({ top: 0, behavior: 'smooth' });
+    window.location.href = 'https://hgroup.consulting/';
   };
 
   return (
@@ -36,7 +37,7 @@ const Navbar = () => {
         
         <ul className={`navbar__menu ${isMobileMenuOpen ? 'navbar__menu--open' : ''}`}>
           <li className="navbar__menu-item">
-            <a onClick={() => scrollToSection('servicios')}>SERVICIOS</a>
+            <a onClick={() => scrollToSection('servicios')}>METODOLOGÍA</a>
           </li>
           <li className="navbar__menu-item">
             <a onClick={() => scrollToSection('proyectos')}>PROYECTOS</a>

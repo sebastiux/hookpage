@@ -75,7 +75,7 @@
           left: 0;
           width: 0;
           height: 2px;
-          background-color: map-get($colors, 'halo');
+          background-color: map-get($colors, 'hook');
           transition: width $transition-base;
         }
 

@@ -1,5 +1,5 @@
 // src/sections/Colaboraciones/Colaboraciones.jsx
-import React, { useEffect, useRef } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import {
@@ -21,37 +21,34 @@ gsap.registerPlugin(ScrollTrigger);
 const Colaboraciones = () => {
   const sectionRef = useRef(null);
   const titleRef = useRef(null);
-  const row1Ref = useRef([]);
-  const row2Ref = useRef([]);
+  const gridRef = useRef(null);
+  const logosRef = useRef([]);
+  const [hoveredLogo, setHoveredLogo] = useState(null);
 
-  const colaboradores = {
-    fila1: [
-      { id: 'omoda', logo: logoOmoda, name: 'Omoda' },
-      { id: 'oppo', logo: logoOppoNegro, name: 'Oppo' },
-      { id: 'honor', logo: logoHonorNegro, name: 'Honor' },
-      { id: 'boggi', logo: logoBoggiMilano, name: 'Boggi Milano' },
-      { id: 'aerie', logo: logoAerieNegro, name: 'Aerié' },
-      { id: 'porsche', logo: logoPorchelegoNegro, name: 'Porsche' }
-    ],
-    fila2: [
-      { id: 'malayerba', logo: logoMalayerbaNegro, name: 'Malayerba' },
-      { id: 'yvesrocher', logo: logoYvesRocher, name: 'Yves Rocher' },
-      { id: 'astonmartin', logo: logoAstonMartin, name: 'Aston Martin' },
-      { id: 'lamborghini', logo: logoLamborghiniNegro, name: 'Lamborghini' }
-    ]
-  };
+  const colaboradores = [
+    { id: 'honor', logo: logoHonorNegro, name: 'Honor' },
+    { id: 'lamborghini', logo: logoLamborghiniNegro, name: 'Lamborghini' },
+    { id: 'malayerba', logo: logoMalayerbaNegro, name: 'Malayerba' },
+    { id: 'yvesrocher', logo: logoYvesRocher, name: 'Yves Rocher' },
+    { id: 'omoda', logo: logoOmoda, name: 'Omoda' },
+    { id: 'astonmartin', logo: logoAstonMartin, name: 'Aston Martin' },
+    { id: 'oppo', logo: logoOppoNegro, name: 'Oppo' },
+    { id: 'boggi', logo: logoBoggiMilano, name: 'Boggi Milano' },
+    { id: 'aerie', logo: logoAerieNegro, name: 'Aerié' },
+    { id: 'porsche', logo: logoPorchelegoNegro, name: 'Porsche' }
+  ];
 
   useEffect(() => {
     const ctx = gsap.context(() => {
       // Animate title
       gsap.fromTo(titleRef.current,
         { 
-          scaleX: 0,
-          opacity: 0
+          opacity: 0,
+          y: 30
         },
         {
-          scaleX: 1,
           opacity: 1,
+          y: 0,
           duration: 1,
           ease: 'power3.out',
           scrollTrigger: {
@@ -61,47 +58,88 @@ const Colaboraciones = () => {
         }
       );
 
-      // Animate first row
-      gsap.fromTo(row1Ref.current,
+      // Animate line
+      gsap.fromTo('.proyectos__line',
+        { scaleX: 0 },
         {
-          opacity: 0,
-          x: -30
-        },
-        {
-          opacity: 1,
-          x: 0,
-          duration: 0.8,
-          stagger: 0.1,
-          ease: 'power3.out',
+          scaleX: 1,
+          duration: 1.2,
+          ease: 'power2.inOut',
           scrollTrigger: {
-            trigger: sectionRef.current,
-            start: 'top 70%',
+            trigger: '.proyectos__line',
+            start: 'top 80%',
           }
         }
       );
 
-      // Animate second row
-      gsap.fromTo(row2Ref.current,
-        {
-          opacity: 0,
-          x: 30
-        },
-        {
-          opacity: 1,
-          x: 0,
-          duration: 0.8,
-          stagger: 0.1,
-          ease: 'power3.out',
-          scrollTrigger: {
-            trigger: sectionRef.current,
-            start: 'top 65%',
-          }
+      // Animate logos with stagger from center
+      ScrollTrigger.create({
+        trigger: gridRef.current,
+        start: 'top 70%',
+        onEnter: () => {
+          gsap.fromTo(logosRef.current,
+            {
+              opacity: 0,
+              scale: 0.9,
+              y: 20
+            },
+            {
+              opacity: 1,
+              scale: 1,
+              y: 0,
+              duration: 0.6,
+              stagger: {
+                amount: 0.8,
+                grid: 'auto',
+                from: 'center'
+              },
+              ease: 'power3.out'
+            }
+          );
         }
-      );
+      });
     }, sectionRef);
 
     return () => ctx.revert();
   }, []);
+
+  const handleLogoHover = (index) => {
+    setHoveredLogo(index);
+    
+    // Efecto en el logo hover
+    gsap.to(logosRef.current[index], {
+      scale: 1.1,
+      duration: 0.3,
+      ease: 'power2.out'
+    });
+
+    // Efecto en los demás logos
+    logosRef.current.forEach((logo, i) => {
+      if (i !== index && logo) {
+        gsap.to(logo, {
+          opacity: 0.4,
+          duration: 0.3,
+          ease: 'power2.out'
+        });
+      }
+    });
+  };
+
+  const handleLogoLeave = () => {
+    setHoveredLogo(null);
+    
+    // Reset todos los logos
+    logosRef.current.forEach((logo) => {
+      if (logo) {
+        gsap.to(logo, {
+          scale: 1,
+          opacity: 1,
+          duration: 0.3,
+          ease: 'power2.out'
+        });
+      }
+    });
+  };
 
   return (
     <section className="colaboraciones" id="colaboraciones" ref={sectionRef}>
@@ -114,31 +152,14 @@ const Colaboraciones = () => {
         </div>
 
         <div className="colaboraciones__content">
-          {/* Primera fila - 6 logos */}
-          <div className="colaboraciones__row colaboraciones__row--full">
-            {colaboradores.fila1.map((colaborador, index) => (
+          <div className="colaboraciones__grid" ref={gridRef}>
+            {colaboradores.map((colaborador, index) => (
               <div 
                 key={colaborador.id} 
-                className="colaboraciones__logo-wrapper"
-                ref={el => row1Ref.current[index] = el}
-              >
-                <img 
-                  src={colaborador.logo} 
-                  alt={colaborador.name}
-                  className="colaboraciones__logo"
-                  loading="lazy"
-                />
-              </div>
-            ))}
-          </div>
-
-          {/* Segunda fila - 4 logos centrados */}
-          <div className="colaboraciones__row colaboraciones__row--centered">
-            {colaboradores.fila2.map((colaborador, index) => (
-              <div 
-                key={colaborador.id} 
-                className="colaboraciones__logo-wrapper"
-                ref={el => row2Ref.current[index] = el}
+                className="colaboraciones__item"
+                ref={el => logosRef.current[index] = el}
+                onMouseEnter={() => handleLogoHover(index)}
+                onMouseLeave={handleLogoLeave}
               >
                 <img 
                   src={colaborador.logo} 

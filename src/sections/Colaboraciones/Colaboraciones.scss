@@ -4,150 +4,120 @@
 
 .colaboraciones {
   padding: 10rem 0;
-  background-color: #ffffff;
+  background-color: $white;
   position: relative;
 
+  @media (max-width: 768px) {
+    padding: 6rem 0;
+  }
+
+  // Header
   &__header {
     text-align: center;
     margin-bottom: 6rem;
+
+    @media (max-width: 768px) {
+      margin-bottom: 4rem;
+    }
   }
 
   &__title {
     font-family: $font-primary;
-    font-size: clamp(1.6rem, 2vw, 4rem);
+    font-size: clamp(2.8rem, 4vw, 4rem);
     font-weight: 350;
     letter-spacing: 0.15em;
     color: $black;
-    padding: 1.2rem 3.5rem;
-    /*
-    border: 2px solid $black;
-    border-radius: 50px;
-    */
     display: inline-block;
     text-transform: uppercase;
+    margin-bottom: 3rem;
   }
 
+  // Content
   &__content {
-    max-width: 1400px;
+    max-width: 1200px;
     margin: 0 auto;
     padding: 0 2rem;
   }
 
-  &__row {
-    display: flex;
-    align-items: center;
-    margin-bottom: 4rem;
+  // Grid uniforme
+  &__grid {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 4rem;
 
-    &:last-child {
-      margin-bottom: 0;
+    @media (max-width: 1024px) {
+      grid-template-columns: repeat(4, 1fr);
+      gap: 3.5rem;
     }
-
-    // Primera fila - 6 logos distribuidos
-    &--full {
-      display: grid;
-      grid-template-columns: repeat(6, 1fr);
-      gap: 3rem;
-
-      @media (max-width: 1200px) {
-        grid-template-columns: repeat(3, 1fr);
-        gap: 2.5rem;
-      }
-
-      @media (max-width: 768px) {
-        grid-template-columns: repeat(2, 1fr);
-        gap: 2rem;
-      }
-    }
-
-    // Segunda fila - 4 logos centrados
-    &--centered {
-      display: flex;
-      justify-content: center;
-      gap: 4rem;
-
-      @media (max-width: 1200px) {
-        display: grid;
-        grid-template-columns: repeat(2, 1fr);
-        max-width: 600px;
-        margin: 0 auto;
-        gap: 3rem;
-      }
-
-      @media (max-width: 768px) {
-        grid-template-columns: repeat(2, 1fr);
-        gap: 2rem;
-      }
-
-      @media (max-width: 480px) {
-        grid-template-columns: 1fr;
-        gap: 2rem;
-      }
-    }
-  }
-
-  &__logo-wrapper {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    height: 80px;
-    padding: 1rem;
-    transition: all $transition-base;
-    cursor: pointer;
-    opacity: 0; // For GSAP animation
-    position: relative;
-
-    &:hover {
-      transform: scale(1.1);
-
-      .colaboraciones__logo {
-        filter: brightness(0) opacity(1);
-      }
-
-      &::after {
-        content: '';
-        position: absolute;
-        width: 100px;
-        height: 100px;
-        background: radial-gradient(
-          circle,
-          rgba(map-get($colors, 'hook'), 0.1) 0%,
-          transparent 70%
-        );
-        pointer-events: none;
-        z-index: -1;
-      }
-    }
-  }
-
-  &__logo {
-    max-width: 100%;
-    max-height: 60px;
-    width: auto;
-    height: auto;
-    object-fit: contain;
-    filter: brightness(0) opacity(0.7);
-    transition: all $transition-base;
 
     @media (max-width: 768px) {
-      max-height: 45px;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 3rem;
     }
 
     @media (max-width: 480px) {
-      max-height: 35px;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 2.5rem;
+    }
+  }
+
+  // Item container
+  &__item {
+    width: 100%;
+    aspect-ratio: 3 / 2;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 1.5rem;
+    position: relative;
+    opacity: 0;
+    cursor: pointer;
+    transition: all 0.3s ease;
+
+    @media (max-width: 768px) {
+      padding: 1rem;
+      aspect-ratio: 1 / 1;
+    }
+
+    &:hover {
+      transform: translateY(-5px);
+    }
+  }
+
+  // Logo image
+  &__logo {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    filter: brightness(0) opacity(0.7);
+    transition: all 0.3s ease;
+
+    .colaboraciones__item:hover & {
+      filter: brightness(0) opacity(1);
+      transform: scale(1.05);
     }
   }
 }
 
-// Animación sutil al hover
+// Animación sutil continua
 @keyframes float-subtle {
   0%, 100% {
     transform: translateY(0);
   }
   50% {
-    transform: translateY(-5px);
+    transform: translateY(-8px);
   }
 }
 
-.colaboraciones__logo-wrapper:hover {
-  animation: float-subtle 2s ease-in-out infinite;
+// Aplicar floating aleatorio a cada logo
+@for $i from 1 through 10 {
+  .colaboraciones__item:nth-child(#{$i}) {
+    animation: float-subtle #{3 + ($i * 0.3)}s ease-in-out infinite;
+    animation-delay: #{$i * 0.2}s;
+  }
+}
+
+// Eliminar animación al hover
+.colaboraciones__grid:hover .colaboraciones__item {
+  animation-play-state: paused;
 }
